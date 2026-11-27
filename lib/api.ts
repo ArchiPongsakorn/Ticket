@@ -19,7 +19,7 @@ export type CustomerOrder = {
   buyerName?: string;
   hasMerch?: boolean;
   shippingAddress?: string;
-  items?: Array<{ id: string; name: string; qty: number; type: "ticket" | "merch" }>;
+  items?: Array<{ id: string; name: string; qty: number; type: "ticket" | "merch"; option?: string }>;
   slipUrl?: string;
   tickets?: Array<{ code: string; name: string; type: string; email: string; tokens: number }>;
 };
@@ -79,6 +79,7 @@ export async function createOrder(order: OrderRequest) {
       name: products[line.id]?.name ?? line.id,
       qty: line.qty,
       type: products[line.id]?.type ?? "ticket",
+      option: line.option,
     })),
     tickets,
   };
