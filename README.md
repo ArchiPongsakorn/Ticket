@@ -94,7 +94,7 @@ src/
 - `components/auth/AuthForm.tsx` ตรวจรูปแบบข้อมูลเท่านั้น เมื่อส่งฟอร์มจะแจ้งว่ายังไม่ได้เชื่อม Authentication API และจะ **ไม่** แสดงผลสำเร็จปลอม
 - `components/layout/UserNav.tsx` รับข้อมูลบัญชีผ่าน prop `user` และ callback `onLogout` จากระบบ Auth จริงในอนาคต ปัจจุบันจะแสดงลิงก์เข้าสู่ระบบ
 - หน้าซื้อ `/shop` ไม่มีการตรวจ session ฝั่ง browser ชั่วคราว จนกว่าจะเพิ่มระบบสิทธิ์ฝั่ง server
-- `/admin` ยังป้องกันด้วย HTTP Basic Authentication ที่ `proxy.ts` โดยต้องกำหนด `ADMIN_BASIC_USER` และ `ADMIN_BASIC_PASSWORD` ใน `.env.local` **ทั้งโหมด dev และ production**
+- `/admin` ใช้บัญชีตัวอย่างที่ `data/role-accounts.ts` สำหรับการส่งงาน: `admin` / `1234` โดยไม่ต้องตั้งค่า HTTP Basic Authentication บน Vercel
 - `createOrder(order)` ใน `lib/api.ts` เป็นตัวจำลองการสั่งซื้อ (ไม่เกี่ยวกับ Auth) และยังต้องเปลี่ยนเป็น Backend จริง
 
 ## ข้อมูลที่เก็บในเครื่องผู้ใช้ (localStorage)
